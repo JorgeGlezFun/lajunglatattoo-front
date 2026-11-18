@@ -1,10 +1,12 @@
 import './index.css';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useInView } from 'motion/react';
 import logoMovil from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/la-jungla-logo-bl.png';
 
-function Header() {
+function Header({inicioRef}) {
+    const inicioVisible = useInView(inicioRef)
+
     const [movil, setMovil] = useState(false)
     console.log(movil)
     const enlaces = [
@@ -103,7 +105,7 @@ function Header() {
                 <AnimatePresence>
                     {movil && (
                         <motion.nav
-                            className="flex flex-col w-full overflow-hidden"
+                            className="flex flex-col w-full py-2 overflow-hidden"
                             initial="cerrado"
                             animate="abierto"
                             exit="cerrado"
@@ -128,15 +130,24 @@ function Header() {
             </header>
 
             {/*Header ordenador*/}
-            <header
+            <motion.header
                 className="
                     hidden 
                     xl:flex xl:flex-col items-center justify-center
                     bg-[#f8f3e6] font-roboto-slab
                     "
+                animate={{
+                backgroundColor: inicioVisible
+                    ? "rgba(255,255,255,0)"
+                    : "rgba(255,255,255,1)"
+                }}
+                transition={{ duration: 0.3 }}
             >
                 <nav
-                    className="flex flex-row gap-2 w-2/3 bg-red-500 justify-between"
+                    className="
+                        flex flex-row gap-2 w-2/3 bg-red-500 justify-between
+                        hover:bg-
+                        "
                 >
                     <a 
                         className="w-16"
@@ -148,18 +159,32 @@ function Header() {
                         className="flex flex-row"
                     >
                         {enlaces.map((enlace) => (
-                                <a
+                                <motion.a
                                     href={enlace['href']}
-                                    className="flex items-center justify-center w-32 h-auto"
+                                    className="
+                                        flex flex-col items-center justify-center 
+                                        w-fit h-auto bg-green-400
+                                        gap-1 mx-4
+                                        "
+                                    initial="hidden"
+                                    whileHover="visible"
                                 >
                                     {enlace['titulo']}
-                                </a>
+                                    <motion.span
+                                        className="bottom-0 left-0 h-[2px] w-full bg-black origin-left"
+                                        variants={{
+                                            hidden: { scaleX: 0 },
+                                            visible: { scaleX: 1 }
+                                        }}
+                                        transition={{ duration: 0.3 }}
+                                    />
+                                </motion.a>
                                 )
                             )
                         }
                     </div>
                 </nav>
-            </header>
+            </motion.header>
         </>
     )
 }
