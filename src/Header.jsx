@@ -200,7 +200,7 @@ function Header({ inicioRef }) {
                     }}
                     transition={{
                         duration: 0.2,
-                        ease: "ease"
+                        ease: "easeIn"
                     }}
                 >
                     <nav
