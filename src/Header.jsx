@@ -1,14 +1,11 @@
 import './index.css';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence, useInView } from 'motion/react';
 import logoMovil from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/la-jungla-logo-bl.png';
-
-function Header({inicioRef}) {
-    const inicioVisible = useInView(inicioRef)
-
-    const [movil, setMovil] = useState(false)
-    console.log(movil)
+// bg-[#f8f3e6]/60
+function Header({ inicioRef }) {   
+    // Diccionario con los elementos que conforman el header
     const enlaces = [
         {
             "titulo": "Inicio",
@@ -37,13 +34,18 @@ function Header({inicioRef}) {
         }
     ]
 
+    // Constante con las clases tailwind para los iconos segun el estado del menu hamburguesa
     const tamano_burger = "w-5 h-5 m-1 p-0.5 rounded-xs hover:bg-[#d25f26] transition duration-300 ease-in-out"
-
+    
+    // useState del despliegue del menú hamburguesa
+    const [movil, setMovil] = useState(false)
+    
+    // Variantes para la animación de los elementos en header movil
     const navVariants = {
-    abierto: {
-        height: "auto",
-        transition: {
-            duration: 0.4,
+        abierto: {
+            height: "auto",
+            transition: {
+                duration: 0.4,
             when: "beforeChildren",
         }
         },
@@ -76,6 +78,53 @@ function Header({inicioRef}) {
             }
         })
     }
+    
+    
+    // useInView que hace que si el elemento entra dentro del 0.1 del rango del componente asignado cambia de estado
+    const inicioVisible = useInView(inicioRef, {
+        amount: 0.1,
+        once: false
+    });
+    
+    console.log(inicioVisible)
+    // useState para el estado del movimiento del cursot
+    const [cursorActivo, setCursorActivo] = useState(true);
+
+    // constante del
+    const headerVisible = inicioVisible || cursorActivo;
+
+    // useEffect encargado de que si se mueve el cursor, se mantiene activo el header, pero si pasan 5 segundos desaparece
+    useEffect(() => {
+        let timeout;
+
+        const handleMouseMove = () => {
+            setCursorActivo(true);
+
+            clearTimeout(timeout);
+
+            if (!inicioVisible) {
+                timeout = setTimeout(() => {
+                    setCursorActivo(false);
+                }, 5000);
+            }
+        };
+
+        window.addEventListener('mousemove', handleMouseMove);
+
+        // Si no estamos en Inicio, comienza la cuenta atrás.
+        if (!inicioVisible) {
+            timeout = setTimeout(() => {
+                setCursorActivo(false);
+            }, 5000);
+        } else {
+            setCursorActivo(true);
+        }
+
+        return () => {
+            window.removeEventListener('mousemove', handleMouseMove);
+            clearTimeout(timeout);
+        };
+    }, [inicioVisible]);
 
     return (
         <>
@@ -118,7 +167,7 @@ function Header({inicioRef}) {
                                     custom={enlace.duracion}
                                     variants={enlaceVariants}
                                     className="
-                                        mb-2 mx-4 py-1 text-[8px] text-[#1b330b] border-b-1 border-[#1b330b]
+                                        mb-2 mx-4 py-1 text-[8px] text-[#1b330b] border-b border-[#1b330b]
                                         hover:bg-[#d25f26] transition duration-300 ease-in-out"
                                 >
                                     {enlace.titulo}
@@ -130,61 +179,74 @@ function Header({inicioRef}) {
             </header>
 
             {/*Header ordenador*/}
-            <motion.header
-                className="
-                    hidden 
-                    xl:flex xl:flex-col items-center justify-center
-                    bg-[#f8f3e6] font-roboto-slab
-                    "
-                animate={{
-                backgroundColor: inicioVisible
-                    ? "rgba(255,255,255,0)"
-                    : "rgba(255,255,255,1)"
-                }}
-                transition={{ duration: 0.3 }}
-            >
-                <nav
+            <div className="w-full ">
+                <motion.header
                     className="
-                        flex flex-row gap-2 w-2/3 bg-red-500 justify-between
-                        hover:bg-
+                        fixed top-0 left-0 z-50 w-full h-fit
+                        hidden 
+                        xl:flex xl:flex-col items-center justify-center
+                        font-roboto-slab 
                         "
+                    initial={{
+                            backgroundColor: "rgba(248,243,230,0)"
+                    }}
+                    animate={{
+                        backgroundColor: inicioVisible
+                            ? "rgba(248,243,230,0)"
+                            : "rgba(248,243,230,1)",
+
+                        y: headerVisible ? 0 : "-100%",
+                        opacity: headerVisible ? 1 : 0
+                    }}
+                    transition={{
+                        duration: 0.2,
+                        ease: "ease"
+                    }}
                 >
-                    <a 
-                        className="w-16"
-                        href="/"    
+                    <nav
+                        className="
+                            flex flex-row gap-2 w-2/3 justify-between
+                            "
                     >
-                        <img src={logoMovil} alt="Logo La Jungla Tattoo"/>
-                    </a>
-                    <div
-                        className="flex flex-row"
-                    >
-                        {enlaces.map((enlace) => (
-                                <motion.a
-                                    href={enlace['href']}
-                                    className="
-                                        flex flex-col items-center justify-center 
-                                        w-fit h-auto bg-green-400
-                                        gap-1 mx-4
-                                        "
-                                    initial="hidden"
-                                    whileHover="visible"
-                                >
-                                    {enlace['titulo']}
-                                    <motion.span
-                                        className="bottom-0 left-0 h-[2px] w-full bg-black origin-left"
-                                        variants={{
-                                            hidden: { scaleX: 0 },
-                                            visible: { scaleX: 1 }
-                                        }}
-                                        transition={{ duration: 0.3 }}
-                                    />
-                                </motion.a>
+                        <a 
+                            className="w-16"
+                            href="/"    
+                        >
+                            <img src={logoMovil} alt="Logo La Jungla Tattoo"/>
+                        </a>
+                        <div
+                            className="flex flex-row"
+                        >
+                            {enlaces.map((enlace, index) => (
+                                    <motion.a
+                                        key={index}
+                                        href={enlace['href']}
+                                        className="
+                                            flex flex-col items-center justify-center
+                                            w-fit h-auto font-medium text-[#1b330b]
+                                            duration-200 transition ease-in-out hover:text-[#d25f26]
+                                            gap-1 mx-4 first:ml-0 last:mr-0
+                                            "
+                                        initial="hidden"
+                                        whileHover="visible"
+                                    >
+                                        {enlace['titulo']}
+                                        <motion.span
+                                            className="bottom-0 left-0 h-0.5 w-full bg-[#1b330b] origin-left"
+                                            variants={{
+                                                hidden: { scaleX: 0 },
+                                                visible: { scaleX: 1 }
+                                            }}
+                                            transition={{ duration: 0.3 }}
+                                        />
+                                    </motion.a>
+                                    )
                                 )
-                            )
-                        }
-                    </div>
-                </nav>
-            </motion.header>
+                            }
+                        </div>
+                    </nav>
+                </motion.header>
+            </div>
         </>
     )
 }
