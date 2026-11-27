@@ -14,13 +14,15 @@ function Main() {
 
     return (
         <>
-            <Header inicioRef={inicioRef} />
-            <Inicio inicioRef={inicioRef} />
-            <QuienesSomos />
-            {/*
-            <Galeria />
-            <Reserva />
-            <Footer />*/}
+            <section className="bg-[#f8f3e6]">
+                <Header inicioRef={inicioRef} />
+                <Inicio inicioRef={inicioRef} />
+                <QuienesSomos />
+                {/*
+                <Galeria />
+                <Reserva />
+                <Footer />*/}
+            </section>
         </>
     );
 }

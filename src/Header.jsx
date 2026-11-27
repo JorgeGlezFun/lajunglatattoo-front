@@ -2,7 +2,7 @@ import './index.css';
 import { useState, useRef, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence, useInView } from 'motion/react';
-import logoMovil from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/la-jungla-logo-bl.png';
+import logoMovil from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/logos/la-jungla-logo-bl.png';
 // bg-[#f8f3e6]/60
 function Header({ inicioRef }) {   
     // Diccionario con los elementos que conforman el header
@@ -35,7 +35,7 @@ function Header({ inicioRef }) {
     ]
 
     // Constante con las clases tailwind para los iconos segun el estado del menu hamburguesa
-    const tamano_burger = "w-5 h-5 m-1 p-0.5 rounded-xs hover:bg-[#d25f26] transition duration-300 ease-in-out"
+    const tamano_burger = "w-7 h-7 m-1 p-0.5 rounded-xs hover:bg-[#d25f26] transition duration-300 ease-in-out"
     
     // useState del despliegue del menú hamburguesa
     const [movil, setMovil] = useState(false)
@@ -133,13 +133,13 @@ function Header({ inicioRef }) {
                 className="lg:hidden bg-[#f8f3e6] font-roboto-slab"
             >
                 <nav
-                    className="flex justify-between"
+                    className="flex justify-between py-1"
                 >
                     <div 
-                        className="w-7"
+                        className="w-9"
                     />
                     <a 
-                        className="w-8"
+                        className="w-10"
                         href="/"    
                     >
                         <img src={logoMovil} alt="Logo La Jungla Tattoo"/>
@@ -167,7 +167,7 @@ function Header({ inicioRef }) {
                                     custom={enlace.duracion}
                                     variants={enlaceVariants}
                                     className="
-                                        mb-2 mx-4 py-1 text-[8px] text-[#1b330b] border-b border-[#1b330b]
+                                        mb-2 mx-4 py-1 text-xs text-[#1b330b] border-b border-[#1b330b]
                                         hover:bg-[#d25f26] transition duration-300 ease-in-out"
                                 >
                                     {enlace.titulo}
@@ -179,12 +179,12 @@ function Header({ inicioRef }) {
             </header>
 
             {/*Header ordenador*/}
-            <div className="w-full ">
+            <div className="w-full">
                 <motion.header
                     className="
-                        fixed top-0 left-0 z-50 w-full h-fit
+                        fixed top-0 left-0 z-50 w-full h-20
                         hidden 
-                        xl:flex xl:flex-col items-center justify-center
+                        lg:flex lg:flex-col items-center justify-center
                         font-roboto-slab 
                         "
                     initial={{
@@ -192,11 +192,12 @@ function Header({ inicioRef }) {
                     }}
                     animate={{
                         backgroundColor: inicioVisible
-                            ? "rgba(248,243,230,0)"
+                            ? "rgba(0,0,0,0.1)"
                             : "rgba(248,243,230,1)",
 
                         y: headerVisible ? 0 : "-100%",
-                        opacity: headerVisible ? 1 : 0
+                        opacity: headerVisible ? 1 : 0,
+                        color: inicioVisible ? "#f8f3e6" : "#1b330b",
                     }}
                     transition={{
                         duration: 0.2,
@@ -218,28 +219,40 @@ function Header({ inicioRef }) {
                             className="flex flex-row"
                         >
                             {enlaces.map((enlace, index) => (
-                                    <motion.a
-                                        key={index}
-                                        href={enlace['href']}
-                                        className="
-                                            flex flex-col items-center justify-center
-                                            w-fit h-auto font-medium text-[#1b330b]
-                                            duration-200 transition ease-in-out hover:text-[#d25f26]
-                                            gap-1 mx-4 first:ml-0 last:mr-0
-                                            "
-                                        initial="hidden"
-                                        whileHover="visible"
-                                    >
-                                        {enlace['titulo']}
-                                        <motion.span
-                                            className="bottom-0 left-0 h-0.5 w-full bg-[#1b330b] origin-left"
-                                            variants={{
-                                                hidden: { scaleX: 0 },
-                                                visible: { scaleX: 1 }
-                                            }}
-                                            transition={{ duration: 0.3 }}
-                                        />
-                                    </motion.a>
+                                <motion.a
+                                    key={index}
+                                    href={enlace['href']}
+                                    className="
+                                        flex flex-col items-center justify-center
+                                        w-fit h-auto font-medium
+                                        gap-1 mx-4 first:ml-0 last:mr-0
+                                    "
+                                    initial="hidden"
+                                    whileHover="visible"
+                                    animate={{
+                                        color: inicioVisible ? "#f8f3e6" : "#1b330b"
+                                    }}
+                                    whileFocus={{
+                                        color: inicioVisible ? "#1b330b" : "#d25f26"
+                                    }}
+                                >
+                                    {enlace['titulo']}
+
+                                    <motion.span
+                                        className="bottom-0 left-0 h-0.5 w-full origin-left"
+                                        style={{
+                                            backgroundColor: inicioVisible ? "#d25f26" : "#d25f26"
+                                        }}
+                                        variants={{
+                                            hidden: { scaleX: 0 },
+                                            visible: {
+                                                scaleX: 1,
+                                                backgroundColor: inicioVisible ? "#d25f26" : "#d25f26"
+                                            }
+                                        }}
+                                        transition={{ duration: 0.3 }}
+                                    />
+                                </motion.a>
                                     )
                                 )
                             }
