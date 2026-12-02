@@ -13,6 +13,28 @@ import jungla from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/fo
 
 function Inicio({ inicioRef }) {
 
+    const reservaDesktop = `h-fit w-fit
+                            cursor-pointer
+                            text-2xl
+                            px-10 py-3
+                            rounded-lg
+                            transition-ease-in-out duration-200
+                            bg-[#f8f3e6]
+                            hover:text-[#f8f3e6]
+                            hover:bg-[#1b330b]
+                            hover:outline-none`
+
+    const reservaMovil = `h-fit w-fit,
+                        cursor-pointe
+                        px-4 py-2
+                        text-sm
+                        rounded-lg
+                        transition-ease-in-out duration-200
+                        bg-[#f8f3e6]
+                        hover:text-[#f8f3e6]
+                        hover:bg-[#1b330b]
+                        outline-2 outline-[#1b330b]`
+
     const { scrollYProgress } = useScroll({
         target: inicioRef,
         offset: ['start start', 'end start']
@@ -36,6 +58,7 @@ function Inicio({ inicioRef }) {
                     flex items-center justify-center
                     font-roboto-slab
                     overflow-hidden
+                    select-none
                 "
             >
 
@@ -64,9 +87,11 @@ function Inicio({ inicioRef }) {
                 {/* Contenido front del fondo */}
                 {/* Versión desktop */}
                 <div className="
-                    flex flex-col  items-center h-auto gap-10
+                    flex flex-col items-center h-auto gap-10
                     md:flex-row md:gap-8
-                    xl:gap-10
+                    lg:gap-0 lg:mx-8
+                    xl:gap-6 xl:mx-6
+                    2xl:gap-10 2xl:mx-0
                     ">
                     <div
                         className="
@@ -102,9 +127,7 @@ function Inicio({ inicioRef }) {
                                     ease: "easeInOut"
                                 }}
                             >
-                                TU
-                                <br />
-                                HISTORIA.
+                                TU HISTORIA.
                             </motion.span>
                         </h1>
                         <div
@@ -113,43 +136,49 @@ function Inicio({ inicioRef }) {
                                 font-medium text-[#1b330b] gap-4
                             "
                         >
-                            <a
+                            <motion.a
                                 href="#reserva"
-                                className="
-                                    h-fit w-fit
-                                    cursor-pointer
-                                    px-6 py-2
-                                    rounded-lg
-                                    transition-ease-in-out duration-200
-                                    bg-[#f8f3e6]
-                                    hover:text-[#f8f3e6]
-                                    hover:bg-[#1b330b]
-                                    hover:outline-none
-                                "
+                                className={reservaDesktop}
+                                initial={{
+                                    opacity: 0,
+                                    y: 100,
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                }}
+                                transition={{
+                                    duration: 1,
+                                    delay: 1.5,
+                                    ease: "easeInOut",
+                                }}
                             >
                                 Reserva tu cita
-                            </a>
-                            <a
+                            </motion.a>
+                            <motion.a
                                 href="#reserva"
-                                className="
-                                    h-fit w-fit
-                                    cursor-pointer
-                                    px-6 py-2
-                                    rounded-lg
-                                    transition-ease-in-out duration-200
-                                    bg-[#f8f3e6]
-                                    hover:text-[#f8f3e6]
-                                    hover:bg-[#1b330b]
-                                    hover:outline-none
-                                "
+                                className={reservaDesktop}
+                                initial={{
+                                    opacity: 0,
+                                    y: 100,
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                }}
+                                transition={{
+                                    duration: 1,
+                                    delay: 1.75,
+                                    ease: "easeInOut",
+                                }}
                             >
                                 Conócenos
-                            </a>
+                            </motion.a>
                         </div>
                     </div>
                     <motion.img
                         src={logoMovil}
-                        className="w-60 md:w-90 lg:w-100 xl:w-160"
+                        className="w-60 md:w-90 lg:w-100 xl:w-140 3xl:w-160 pointer-events-none"
                         initial={{
                             opacity: 0,
                         
@@ -202,41 +231,47 @@ function Inicio({ inicioRef }) {
                         <div
                             className="
                                 flex items-center justify-center lg:items-left
-                                text-xs font-medium text-[#f8f3e6] gap-6 lg:gap-4
+                                font-medium text-[#1b330b] gap-6 lg:gap-4
                             "
                         >
-                            <a
+                            <motion.a
                                 href="#reserva"
-                                className="
-                                    h-fit w-fit
-                                    cursor-pointer
-                                    px-4 py-2
-                                    rounded-lg
-                                    transition-ease-in-out duration-200
-                                    hover:bg-[#f8f3e6]
-                                    hover:text-[#1b330b]
-                                    outline-2 outline-[#1b330b]
-                                    bg-[#1b330b]
-                                "
+                                className={reservaMovil}
+                                initial={{
+                                    opacity: 0,
+                                    y: 100,
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                }}
+                                transition={{
+                                    duration: 1,
+                                    delay: 1.5,
+                                    ease: "easeInOut"
+                                }}
                             >
                                 Reserva tu cita
-                            </a>
-                            <a
+                            </motion.a>
+                            <motion.a
                                 href="#reserva"
-                                className="
-                                    h-fit w-fit
-                                    cursor-pointer
-                                    px-4 py-2
-                                    rounded-lg
-                                    transition-ease-in-out duration-200
-                                    hover:bg-[#f8f3e6]
-                                    hover:text-[#1b330b]
-                                    outline-2 outline-[#1b330b]
-                                    bg-[#1b330b]
-                                "
+                                className={reservaMovil}
+                                initial={{
+                                    opacity: 0,
+                                    y: 100,
+                                }}
+                                animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                }}
+                                transition={{
+                                    duration: 1,
+                                    delay: 1.75,
+                                    ease: "easeInOut"
+                                }}
                             >
                                 Conócenos
-                            </a>
+                            </motion.a>
                         </div>
                     </div>
                 </div>
