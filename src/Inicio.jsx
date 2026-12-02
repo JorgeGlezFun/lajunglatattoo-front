@@ -33,7 +33,9 @@ function Inicio({ inicioRef }) {
                         bg-[#f8f3e6]
                         hover:text-[#f8f3e6]
                         hover:bg-[#1b330b]
-                        outline-2 outline-[#1b330b]`
+                        border-2 border-[#1b330b]
+                        mb-2
+                        `
 
     const { scrollYProgress } = useScroll({
         target: inicioRef,
@@ -178,7 +180,7 @@ function Inicio({ inicioRef }) {
                     </div>
                     <motion.img
                         src={logoMovil}
-                        className="w-60 md:w-90 lg:w-100 xl:w-140 3xl:w-160 pointer-events-none"
+                        className="w-60 md:w-90 lg:w-100 xl:w-140 3xl:w-160 mt-2 pointer-events-none"
                         initial={{
                             opacity: 0,
                         
