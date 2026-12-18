@@ -3,38 +3,31 @@ import './index.css';
 import { motion, useScroll, useTransform } from 'motion/react';
 
 import logoMovil from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/logos/la-jungla-logo-bl.png';
-import parallax1 from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/fotosPatri/parallax-2.jpeg';
-import parallax2 from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/fotosPatri/parallax-1.jpeg';
 import parallax3 from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/fotosPatri/parallax-3.jpeg';
 import parallax4 from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/fotosPatri/parallax-4.jpeg';
-import parallax5 from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/fotosPatri/parallax-5.jpeg';
-import parallax6 from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/fotosPatri/parallax-6.jpeg';
-import jungla from '/home/jorge/Proyectos/lajunglatattoo-front/src/assets/img/fotosPatri/jungla.jpeg';
 
 function Inicio({ inicioRef }) {
 
-    const reservaDesktop = `h-fit w-fit
+    const reservaDesktop = `h-fit w-full
                             cursor-pointer
-                            text-2xl
+                            text-2xl text-center
                             px-10 py-3
                             rounded-lg
                             transition-ease-in-out duration-200
                             bg-[#f8f3e6]
-                            hover:text-[#f8f3e6]
-                            hover:bg-[#1b330b]
+                            hover:text-[#f8f3e6] hover:bg-[#1b330b]
                             hover:outline-none`
 
-    const reservaMovil = `h-fit w-fit,
-                        cursor-pointe
+    const reservaMovil = `h-fit w-fit md:w-full
+                        cursor-pointer
                         px-4 py-2
-                        text-sm
+                        text-sm text-center
                         rounded-lg
                         transition-ease-in-out duration-200
                         bg-[#f8f3e6]
-                        hover:text-[#f8f3e6]
-                        hover:bg-[#1b330b]
+                        hover:text-[#f8f3e6] hover:bg-[#1b330b]
                         border-2 border-[#1b330b]
-                        mb-2
+                        mb-5 md:mb-0
                         `
 
     const { scrollYProgress } = useScroll({
@@ -180,7 +173,7 @@ function Inicio({ inicioRef }) {
                     </div>
                     <motion.img
                         src={logoMovil}
-                        className="w-60 md:w-90 lg:w-100 xl:w-140 3xl:w-160 mt-2 pointer-events-none"
+                        className="w-50 md:w-75 lg:w-100 xl:w-140 3xl:w-160 mt-5 pointer-events-none"
                         initial={{
                             opacity: 0,
                         
@@ -199,10 +192,10 @@ function Inicio({ inicioRef }) {
                         className="
                             lg:hidden
                             flex flex-col h-fit w-fit items-center lg:items-left
-                            gap-6
+                            gap-4
                         "
                     >
-                       <h1 className="flex flex-col text-5xl text-[#d25f26] font-bold md:text-7xl">
+                       <h1 className="flex flex-col text-5xl text-[#d25f26] font-bold md:text-6xl">
                             <motion.span
                                 className="text-[#1b330b]"
                                 initial={{ opacity: 0, x: -100 }}
@@ -232,7 +225,7 @@ function Inicio({ inicioRef }) {
                         </h1>
                         <div
                             className="
-                                flex items-center justify-center lg:items-left
+                                flex items-center justify-between w-full lg:items-left
                                 font-medium text-[#1b330b] gap-6 lg:gap-4
                             "
                         >
