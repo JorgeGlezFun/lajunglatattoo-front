@@ -9,15 +9,15 @@ const TELEFONO = '34671710404'; // Prefijo del país + número, sin "+", espacio
 
 const inputsTexto = `
     bg-white text-black font-light select-text
-    border-t border-x border-b-2
-    border-t-black border-x-black border-b-[#d25f26]
-    outline-none px-1 py-0.5
+    border-t border-x border-b-4
+    border-t-black border-x-black border-b-[#7a9151]
+    outline-none px-1 py-0.5 w-full
 `;
 
 const inputVariants = {
     reposo: {
         y: 0,
-        borderBottomColor: '#d25f26',
+        borderBottomColor: '#7a9151',
         boxShadow: '0 0 0 rgba(0,0,0,0)',
     },
     enfocado: {
@@ -80,7 +80,7 @@ function Reserva() {
         window.open(url, '_blank', 'noopener,noreferrer');
     };
 
-    const datosNombre = 'flex flex-col';
+    const datosNombre = 'flex flex-col w-full';
 
     return (
         <section
@@ -88,71 +88,84 @@ function Reserva() {
             id="reserva"
             className="
                 relative isolate
-                min-h-screen
-                flex flex-row items-center justify-center
+                min-h-screen w-full
+                flex items-center justify-center
                 font-roboto-slab
                 overflow-hidden
                 select-none
             "
         >
-            <div className="
-                    flex flex-col items-center h-auto gap-10
-                    md:flex-row md:gap-8
-                    lg:gap-0 lg:mx-8
-                    xl:gap-6 xl:mx-6
-                    2xl:gap-10 2xl:mx-0
-                    "
+            {/* Fondo con parallax: más alto que la sección para que no queden huecos */}
+            <motion.div
+                className="absolute inset-x-0 -top-[25%] h-[150%] bg-[#f8f3e6] -z-10"
+                style={{ y: backgroundY }}
             >
-                {/* Fondo con parallax: más alto que la sección para que no queden huecos */}
-                <motion.div
-                    className="absolute inset-x-0 -top-[25%] h-[150%] bg-[#f8f3e6] -z-10"
-                    style={{ y: backgroundY }}
+                <picture className="block w-full h-full">
+                    <source media="(max-width: 1023px)" srcSet={parallax1} />
+                    <img
+                        src={parallax1}
+                        alt=""
+                        className="w-full h-full object-cover object-center"
+                    />
+                </picture>
+
+                <div className="absolute inset-0 bg-black/50" />
+            </motion.div>
+
+            {/* Contenedor del contenido: el ancho crece con la pantalla */}
+            <div
+                className="
+                    flex flex-col items-start gap-6 w-72 my-10
+                    md:gap-8 min-[768px]:w-145
+                    lg:flex-row lg:gap-8 lg:w-full lg:max-w-4xl lg:mx-10
+                    xl:gap-10 xl:max-w-6xl xl:mx-6
+                    2xl:gap-12 2xl:max-w-7xl 2xl:mx-0
+                "
+            >
+                <div className="flex flex-col items-start justify-start h-full w-full gap-2">
+                    <h1
+                        className="
+                            flex flex-col text-[#7a9151] font-bold
+                            text-4xl md:text-6xl xl:text-8xl
+                        "
                     >
-                    <picture className="block w-full h-full">
-                        <source media="(max-width: 1023px)" srcSet={parallax1} />
-                        <img
-                            src={parallax1}
-                            alt=""
-                            className="w-full h-full object-cover object-center"
-                            />
-                    </picture>
+                        <motion.span
+                            initial={{ opacity: 0, x: -200 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 1, delay: 0.5, ease: 'easeInOut' }}
+                        >
+                            CUÉNTANOS
+                        </motion.span>
 
-                    <div className="absolute inset-0 bg-black/40" />
-                </motion.div>
+                        <motion.span
+                            initial={{ opacity: 0, x: -200 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 1, delay: 1, ease: 'easeInOut' }}
+                        >
+                            TU IDEA.
+                        </motion.span>
+                    </h1>
 
-                <h1 className="flex flex-col text-[#d25f26] font-bold text-8xl xl:text-9xl">
-                    <motion.span
-                        className="text-[#1b330b]"
+                    <motion.p
+                        className="text-white text-sm font-light"
                         initial={{ opacity: 0, x: -200 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 1, delay: 0.5, ease: 'easeInOut' }}
-                        >
-                        CUÉNTANOS
-                    </motion.span>
-
-                    <motion.span
-                        initial={{ opacity: 0, x: -200 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 1, delay: 1, ease: 'easeInOut' }}
-                        >
-                        TU IDEA.
-                    </motion.span>
-                </h1>
-
-                <div>
-                    <h1>Reserva tu cita</h1>
+                        transition={{ duration: 1, delay: 1.25, ease: 'easeInOut' }}
+                    >
+                        Rellena el formulario y se abrirá WhatsApp con tu mensaje listo. No se envía nada hasta que tú lo confirmes.
+                    </motion.p>
+                </div>
 
                     <form
                         onSubmit={handleSubmit}
                         className="
-                        flex flex-col
-                        text-[#d25f26] font-semibold gap-2 uppercase
-                        bg-white/20 backdrop-blur-md
-                        w-72 md:w-fit p-4 border-2 
-                        mb-5 md:mb-0
+                            flex flex-col
+                            text-[#d25f26] font-semibold gap-2 uppercase
+                            w-full
+                            mb-5 md:mb-0
                         "
-                        >
-                        <div className="flex flex-col md:flex-row gap-2 md:gap-4">
+                    >
+                        <div className="flex flex-col md:flex-row gap-2 md:gap-4 md:justify-between">
                             <div className={datosNombre}>
                                 <label htmlFor="nombre">Nombre</label>
                                 <motion.input
@@ -161,7 +174,7 @@ function Reserva() {
                                     type="text"
                                     required
                                     {...animacionCampo}
-                                    />
+                                />
                             </div>
 
                             <div className={datosNombre}>
@@ -172,48 +185,50 @@ function Reserva() {
                                     type="text"
                                     required
                                     {...animacionCampo}
-                                    />
+                                />
                             </div>
                         </div>
-
-                        <label htmlFor="email">Correo Electrónico</label>
-                        <motion.input
-                            id="email"
-                            name="email"
-                            type="email"
-                            required
-                            {...animacionCampo}
+                        <div>
+                            <label htmlFor="email">Correo Electrónico</label>
+                            <motion.input
+                                id="email"
+                                name="email"
+                                type="email"
+                                required
+                                {...animacionCampo}
                             />
-
-                        <label htmlFor="telefono">Teléfono</label>
-                        <motion.input
-                            id="telefono"
-                            name="telefono"
-                            type="tel"
-                            required
-                            {...animacionCampo}
+                        </div>
+                        <div>
+                            <label htmlFor="telefono">Teléfono</label>
+                            <motion.input
+                                id="telefono"
+                                name="telefono"
+                                type="tel"
+                                required
+                                {...animacionCampo}
                             />
-
-                        <label htmlFor="mensaje">Mensaje</label>
-                        <motion.textarea
-                            id="mensaje"
-                            name="mensaje"
-                            rows={5}
-                            required
-                            {...animacionCampo}
-                            className={`${inputsTexto} resize-none`}
+                        </div>
+                        <div>
+                            <label htmlFor="mensaje">Mensaje</label>
+                            <motion.textarea
+                                id="mensaje"
+                                name="mensaje"
+                                rows={5}
+                                required
+                                {...animacionCampo}
+                                className={`${inputsTexto} resize-none`}
                             />
+                        </div>
 
                         <motion.button
                             type="submit"
                             whileHover={{ scale: 1.03 }}
                             whileTap={{ scale: 0.97 }}
                             className="mt-2 bg-[#d25f26] text-white py-2 rounded-lg uppercase tracking-wide cursor-pointer"
-                            >
-                            Enviar
+                        >
+                            Reservar cita
                         </motion.button>
                     </form>
-                </div>
             </div>
         </section>
     );

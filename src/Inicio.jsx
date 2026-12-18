@@ -15,7 +15,7 @@ function Inicio({ inicioRef }) {
                             rounded-lg
                             transition-ease-in-out duration-200
                             bg-[#f8f3e6]
-                            hover:text-[#f8f3e6] hover:bg-[#1b330b]
+                            hover:text-[#f8f3e6] hover:bg-[#7a9151]
                             hover:outline-none`
 
     const reservaMovil = `h-fit w-fit md:w-full
@@ -25,8 +25,8 @@ function Inicio({ inicioRef }) {
                         rounded-lg
                         transition-ease-in-out duration-200
                         bg-[#f8f3e6]
-                        hover:text-[#f8f3e6] hover:bg-[#1b330b]
-                        border-2 border-[#1b330b]
+                        hover:text-[#f8f3e6] hover:bg-[#7a9151]
+                        border-2 border-[#7a9151]
                         mb-5 md:mb-0
                         `
 
@@ -101,7 +101,7 @@ function Inicio({ inicioRef }) {
                             "
                         >
                             <motion.span
-                                className="text-[#1b330b]"
+                                className="text-[#7a9151]"
                                 initial={{ opacity: 0, x: -200 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{
@@ -128,7 +128,7 @@ function Inicio({ inicioRef }) {
                         <div
                             className="
                                 flex items-left
-                                font-medium text-[#1b330b] gap-4
+                                font-medium text-[#7a9151] gap-4
                             "
                         >
                             <motion.a
@@ -197,7 +197,7 @@ function Inicio({ inicioRef }) {
                     >
                        <h1 className="flex flex-col text-5xl text-[#d25f26] font-bold md:text-6xl">
                             <motion.span
-                                className="text-[#1b330b]"
+                                className="text-[#7a9151]"
                                 initial={{ opacity: 0, x: -100 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{
@@ -226,7 +226,7 @@ function Inicio({ inicioRef }) {
                         <div
                             className="
                                 flex items-center justify-between w-full lg:items-left
-                                font-medium text-[#1b330b] gap-6 lg:gap-4
+                                font-medium text-[#7a9151] gap-6 lg:gap-4
                             "
                         >
                             <motion.a
