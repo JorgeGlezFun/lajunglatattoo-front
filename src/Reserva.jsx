@@ -14,6 +14,7 @@ const inputsTexto = `
     outline-none px-1 py-0.5 w-full
 `;
 
+// Animación de foco de los campos (independiente de la animación de entrada)
 const inputVariants = {
     reposo: {
         y: 0,
@@ -37,6 +38,69 @@ const animacionCampo = {
     transition: inputTransition,
     className: inputsTexto,
 };
+
+/*
+    ANIMACIÓN DE ENTRADA DEL TÍTULO
+    El contenedor del título lleva initial / whileInView y los hijos solo "variants".
+    Cada hijo pasa su retraso con la prop "custom" (así se mantienen los delays de siempre).
+*/
+const entradaTitulo = {
+    oculto: { opacity: 0, x: -200 },
+    visible: (delay = 0) => ({
+        opacity: 1,
+        x: 0,
+        transition: { duration: 1, delay, ease: 'easeInOut' },
+    }),
+};
+
+/*
+    ANIMACIÓN DE ENTRADA DEL FORMULARIO
+    El <motion.form> es el padre: lleva initial / whileInView y escalona a sus hijos.
+    Los hijos (campos y botón) solo necesitan "variants" con los mismos nombres de estado.
+*/
+const contenedorForm = {
+    oculto: {},
+    visible: { transition: { delayChildren: 1, staggerChildren: 0.4 } },
+};
+
+// Campos: suben desde justo debajo de su sitio.
+// '100%' es relativo a la altura del propio campo, no un valor fijo en píxeles.
+const animacionForm = {
+    oculto: { opacity: 0, y: '100%' },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 1, ease: 'easeInOut' },
+    },
+};
+
+// Botón: entra desde abajo
+const animacionBoton = {
+    oculto: { opacity: 0, y: 200 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 1, ease: 'easeInOut' },
+    },
+};
+
+/*
+    Campo del formulario con efecto "máscara".
+    - El <div> exterior está QUIETO y lleva overflow-hidden: es el que recorta.
+    - El motion.div interior es el que se mueve (y: '100%' -> 0).
+    El recorte tiene que estar en un padre que no se mueva; si el overflow-hidden
+    va en el elemento animado, se desplaza con su contenido y no recorta nada.
+    pb-4 -mb-4 deja sitio para la sombra del foco sin alterar el espaciado.
+*/
+function Campo({ className = '', children }) {
+    return (
+        <div className={`overflow-hidden pb-4 -mb-4 ${className}`}>
+            <motion.div variants={animacionForm} className="flex flex-col">
+                {children}
+            </motion.div>
+        </div>
+    );
+}
 
 function Reserva() {
     const reservaRef = useRef(null);
@@ -80,8 +144,6 @@ function Reserva() {
         window.open(url, '_blank', 'noopener,noreferrer');
     };
 
-    const datosNombre = 'flex flex-col w-full';
-
     return (
         <section
             ref={reservaRef}
@@ -122,113 +184,119 @@ function Reserva() {
                     2xl:gap-12 2xl:max-w-7xl 2xl:mx-0
                 "
             >
-                <div className="flex flex-col items-start justify-start h-full w-full gap-2">
+                {/* Bloque del título: padre de su animación. Arranca al entrar en pantalla */}
+                <motion.div
+                    initial="oculto"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    className="flex flex-col items-start justify-start h-full w-full gap-2"
+                >
                     <h1
                         className="
                             flex flex-col text-[#7a9151] font-bold
                             text-4xl md:text-6xl xl:text-8xl
                         "
                     >
-                        <motion.span
-                            initial={{ opacity: 0, x: -200 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 1, delay: 0.5, ease: 'easeInOut' }}
-                        >
+                        <motion.span variants={entradaTitulo} custom={0.5}>
                             CUÉNTANOS
                         </motion.span>
 
-                        <motion.span
-                            initial={{ opacity: 0, x: -200 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 1, delay: 1, ease: 'easeInOut' }}
-                        >
+                        <motion.span variants={entradaTitulo} custom={1}>
                             TU IDEA.
                         </motion.span>
                     </h1>
 
                     <motion.p
+                        variants={entradaTitulo}
+                        custom={1.25}
                         className="text-white text-sm font-light"
-                        initial={{ opacity: 0, x: -200 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 1, delay: 1.25, ease: 'easeInOut' }}
                     >
                         Rellena el formulario y se abrirá WhatsApp con tu mensaje listo. No se envía nada hasta que tú lo confirmes.
                     </motion.p>
-                </div>
+                </motion.div>
 
-                    <form
-                        onSubmit={handleSubmit}
-                        className="
-                            flex flex-col
-                            text-[#d25f26] font-semibold gap-2 uppercase
-                            w-full
-                            mb-5 md:mb-0
-                        "
+                {/* Formulario: padre de la cascada. Empieza "oculto" y pasa a "visible" al entrar en pantalla */}
+                <motion.form
+                    onSubmit={handleSubmit}
+                    variants={contenedorForm}
+                    initial="oculto"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.2 }}
+                    className="
+                        flex flex-col
+                        text-[#d25f26] font-semibold gap-2 uppercase
+                        w-full overflow-hidden
+                        mb-5 md:mb-0
+                    "
+                >
+                    <div className="flex flex-col md:flex-row gap-2 md:gap-4 md:justify-between">
+                        <Campo className="w-full">
+                            <label htmlFor="nombre">Nombre</label>
+                            <motion.input
+                                id="nombre"
+                                name="nombre"
+                                type="text"
+                                required
+                                {...animacionCampo}
+                            />
+                        </Campo>
+
+                        <Campo className="w-full">
+                            <label htmlFor="apellidos">Apellidos</label>
+                            <motion.input
+                                id="apellidos"
+                                name="apellidos"
+                                type="text"
+                                required
+                                {...animacionCampo}
+                            />
+                        </Campo>
+                    </div>
+
+                    <Campo>
+                        <label htmlFor="email">Correo Electrónico</label>
+                        <motion.input
+                            id="email"
+                            name="email"
+                            type="email"
+                            required
+                            {...animacionCampo}
+                        />
+                    </Campo>
+
+                    <Campo>
+                        <label htmlFor="telefono">Teléfono</label>
+                        <motion.input
+                            id="telefono"
+                            name="telefono"
+                            type="tel"
+                            required
+                            {...animacionCampo}
+                        />
+                    </Campo>
+
+                    <Campo>
+                        <label htmlFor="mensaje">Mensaje</label>
+                        <motion.textarea
+                            id="mensaje"
+                            name="mensaje"
+                            rows={5}
+                            required
+                            {...animacionCampo}
+                            className={`${inputsTexto} resize-none`}
+                        />
+                    </Campo>
+
+                    <motion.button
+                        type="submit"
+                        variants={animacionBoton}
+                        whileHover={{ scale: 1.03 }}
+                        whileTap={{ scale: 0.97 }}
+                        className="mt-2 bg-[#d25f26] text-white py-2 rounded-lg uppercase tracking-wide cursor-pointer"
                     >
-                        <div className="flex flex-col md:flex-row gap-2 md:gap-4 md:justify-between">
-                            <div className={datosNombre}>
-                                <label htmlFor="nombre">Nombre</label>
-                                <motion.input
-                                    id="nombre"
-                                    name="nombre"
-                                    type="text"
-                                    required
-                                    {...animacionCampo}
-                                />
-                            </div>
-
-                            <div className={datosNombre}>
-                                <label htmlFor="apellidos">Apellidos</label>
-                                <motion.input
-                                    id="apellidos"
-                                    name="apellidos"
-                                    type="text"
-                                    required
-                                    {...animacionCampo}
-                                />
-                            </div>
-                        </div>
-                        <div>
-                            <label htmlFor="email">Correo Electrónico</label>
-                            <motion.input
-                                id="email"
-                                name="email"
-                                type="email"
-                                required
-                                {...animacionCampo}
-                            />
-                        </div>
-                        <div>
-                            <label htmlFor="telefono">Teléfono</label>
-                            <motion.input
-                                id="telefono"
-                                name="telefono"
-                                type="tel"
-                                required
-                                {...animacionCampo}
-                            />
-                        </div>
-                        <div>
-                            <label htmlFor="mensaje">Mensaje</label>
-                            <motion.textarea
-                                id="mensaje"
-                                name="mensaje"
-                                rows={5}
-                                required
-                                {...animacionCampo}
-                                className={`${inputsTexto} resize-none`}
-                            />
-                        </div>
-
-                        <motion.button
-                            type="submit"
-                            whileHover={{ scale: 1.03 }}
-                            whileTap={{ scale: 0.97 }}
-                            className="mt-2 bg-[#d25f26] text-white py-2 rounded-lg uppercase tracking-wide cursor-pointer"
-                        >
-                            Reservar cita
-                        </motion.button>
-                    </form>
+                        Reservar cita
+                    </motion.button>
+                </motion.form>
             </div>
         </section>
     );
