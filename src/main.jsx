@@ -5,7 +5,7 @@ import './index.css'
 import Header from './Header.jsx'
 import Inicio from './Inicio.jsx'
 import QuienesSomos from './QuienesSomos.jsx'
-// import Galeria from './Galeria.jsx'
+import Galeria from './Galeria.jsx'
 import Reserva from './Reserva.jsx'
 // import Footer from './Footer.jsx'
 
@@ -18,9 +18,9 @@ function Main() {
                 <Header inicioRef={inicioRef} />
                 <Inicio inicioRef={inicioRef} />
                 <QuienesSomos />
+                <Galeria />
                 <Reserva />
                 {/*
-                <Galeria />
                 <Footer />*/}
             </section>
         </>

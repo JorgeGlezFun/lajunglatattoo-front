@@ -53,7 +53,7 @@ const artistas = [
     },
     {
         nombre: 'Patri',
-        estilos: ['Estilo principal ·', 'Estilo secundario'],
+        estilos: ['Dotwork ·', 'Línea fina'],
         bio: 'Aquí va la presentación de Patri: su forma de trabajar, lo que más le gusta tatuar y cómo acompaña al cliente desde la idea hasta el resultado final.',
         foto: fotoPatri,
         alt: 'Patri tatuando un antebrazo',
